@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Markzen feedback demo</title>
+    <script type="module" src="/demo.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Markzen feedback demo</h1>
+      <p>Use these targets to test selection and normal page interactions.</p>
+      <p>
+        <a href="/second.html" id="demo-link"
+          ><strong>Open the second page</strong></a
+        >
+      </p>
+      <p>
+        <button type="button" id="demo-button">Count a click</button>
+        <output id="click-count">0</output>
+      </p>
+      <p>
+        <label for="demo-input">Synthetic sensitive input</label>
+        <input id="demo-input" type="password" value="demo-private-input" />
+      </p>
+      <p>
+        <a href="/?token=demo-private-query#demo-private-fragment"
+          >Try a synthetic sensitive URL</a
+        >
+      </p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "@markzen/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt --browser chrome",
+    "demo": "node tests/serve-demo.mjs",
+    "build": "wxt build --browser chrome",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/manifest.test.mjs tests/feedback.test.mjs"
+  },
+  "dependencies": {
+    "@markzen/api-client": "workspace:*",
+    "@markzen/feedback-core": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@wxt-dev/module-react": "1.2.2",
+    "vite": "8.4.3",
+    "wxt": "0.21.5"
+  }
+}

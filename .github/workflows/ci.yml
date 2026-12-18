@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    env:
+      TURBO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm test
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: markzen
+          POSTGRES_PASSWORD: markzen
+          POSTGRES_DB: markzen_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd 'pg_isready -U markzen'
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 15
+    defaults:
+      run:
+        working-directory: apps/api
+    env:
+      MARKZEN_DATABASE_URL: postgresql+psycopg://markzen:markzen@127.0.0.1:5432/markzen_test
+      MARKZEN_TEST_DATABASE_URL: postgresql+psycopg://markzen:markzen@127.0.0.1:5432/markzen_test
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          python-version: '3.12'
+      - run: uv sync --locked
+      - run: uv run ruff format --check
+      - run: uv run ruff check
+      - run: uv run mypy app
+      - run: uv run alembic upgrade head
+      - run: uv run alembic check
+      - run: uv run pytest

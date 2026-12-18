@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Markzen widget demo</title>
+    <script type="module" src="/widget-demo.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Markzen widget demo</h1>
+      <p>Add this URL to a Markzen project and open the guest invitation.</p>
+      <form>
+        <label>Public project key <input name="project" required /></label>
+        <button>Load widget</button>
+      </form>
+      <p>
+        <a href="/second.html" id="widget-test-link">Open the second page</a>
+      </p>
+      <button type="button" id="widget-test-button">Test target</button>
+      <p id="result" role="status"></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "dev": { "cache": false, "persistent": true },
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": [
+        ".output/chrome-mv3/**",
+        ".next/**",
+        "!.next/cache/**",
+        "dist/**"
+      ],
+      "env": ["NEXT_PUBLIC_MARKZEN_*", "MARKZEN_EXTENSION_*"]
+    },
+    "lint": { "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/eslint.config.mjs"] },
+    "typecheck": {},
+    "test": { "dependsOn": ["build"] }
+  }
+}

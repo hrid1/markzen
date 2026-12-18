@@ -1,0 +1,123 @@
+:root {
+  color-scheme: light dark;
+  font-family: Inter, system-ui, sans-serif;
+  color: light-dark(#181838, #f0f0ff);
+  background: light-dark(#f7f7ff, #17172a);
+}
+
+body {
+  margin: 0;
+  width: 340px;
+}
+
+main {
+  padding: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+header p {
+  margin: 4px 0 20px;
+}
+
+.actions {
+  display: grid;
+  gap: 8px;
+}
+
+button {
+  padding: 10px 12px;
+  border: 1px solid #6366f1;
+  border-radius: 8px;
+  color: inherit;
+  background: light-dark(#eaeaff, #28284d);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.status {
+  margin: 12px 0 0;
+  font-size: 12px;
+}
+
+.status:empty {
+  display: none;
+}
+
+h2 {
+  margin: 20px 0 8px;
+  font-size: 16px;
+}
+
+h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.saved-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.saved-list li {
+  border: 1px solid light-dark(#ccccdf, #494963);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.record-details {
+  margin: 4px 0;
+  font-size: 12px;
+}
+
+.description {
+  margin: 8px 0;
+  white-space: pre-wrap;
+}
+
+pre {
+  max-height: 150px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.delete {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.project-link {
+  margin-top: 16px;
+  display: grid;
+  gap: 7px;
+  border-top: 1px solid light-dark(#ccccdf, #494963);
+  padding-top: 12px;
+}
+
+.project-link label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.project-link select {
+  color: inherit;
+  background: light-dark(#f7f7ff, #17172a);
+  border: 1px solid light-dark(#ccccdf, #494963);
+  border-radius: 6px;
+  padding: 7px;
+  font: inherit;
+}

@@ -1,0 +1,14 @@
+.turbo/
+.wxt/
+.output/
+dist/
+coverage/
+.next/
+next-env.d.ts
+playwright-report/
+test-results/
+.venv/
+.state/
+packages/api-client/src/schema.d.ts
+pnpm-lock.yaml
+PROJECT_SPEC.md

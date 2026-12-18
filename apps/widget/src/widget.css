@@ -1,0 +1,122 @@
+:host {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483646;
+  color: #18182b;
+  font:
+    14px / 1.45 system-ui,
+    sans-serif;
+}
+[hidden] {
+  display: none !important;
+}
+button {
+  cursor: pointer;
+  border-radius: 7px;
+  border: 1px solid #cccce0;
+  background: white;
+  padding: 7px 10px;
+  font: inherit;
+  color: inherit;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #4338ca;
+  outline-offset: 2px;
+}
+.launcher,
+.panel,
+.pin {
+  pointer-events: auto;
+  position: fixed;
+}
+.launcher {
+  bottom: 16px;
+  right: 16px;
+  border: none;
+  box-shadow: 0 5px 16px #0004;
+  color: white;
+  background: var(--markzen-color, #6366f1);
+  font-weight: 650;
+}
+.panel {
+  right: 16px;
+  bottom: 60px;
+  width: min(340px, calc(100vw - 32px));
+  max-height: calc(100vh - 84px);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 14px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 5px 20px #0004;
+}
+header,
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+label,
+form {
+  display: grid;
+  gap: 5px;
+}
+form {
+  margin: 10px 0;
+}
+input,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px;
+  border: 1px solid #b9b9d2;
+  border-radius: 5px;
+  font: inherit;
+}
+input[type='checkbox'] {
+  width: auto;
+}
+.highlight {
+  position: fixed;
+  pointer-events: none;
+  outline: 2px solid #6366f1;
+  background: #6366f141;
+}
+.pin {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  transform: translate(-50%, -80%);
+  padding: 0 3px;
+  color: white;
+  background: #4338ca;
+  border-radius: 999px;
+}
+.detached {
+  position: static;
+  display: inline-grid;
+  transform: none;
+  margin: 6px 2px;
+  background: #48485e;
+}
+.pins {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+}
+.status:empty {
+  display: none;
+}
+li {
+  margin-bottom: 0.5em;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,160 @@
+:host {
+  all: initial;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  color-scheme: light dark;
+  color: light-dark(#17172a, #f0f0ff);
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+  pointer-events: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.highlight {
+  position: fixed;
+  box-sizing: border-box;
+  outline: 2px solid #6366f1;
+  background: rgb(99 102 241 / 14%);
+}
+
+.pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  transform: translate(-30%, -85%);
+  color: #fff;
+  background: #4338ca;
+  box-shadow: 0 0 0 2px #fff;
+  font-weight: 700;
+}
+
+.panel {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid light-dark(#ccccdf, #494963);
+  border-radius: 12px;
+  background: light-dark(#fff, #1e1e34);
+  box-shadow: 0 6px 24px #10102835;
+  pointer-events: auto;
+}
+
+header,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+p {
+  margin: 8px 0 0;
+}
+
+form,
+label {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+form {
+  margin-top: 12px;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+form > :not(.field-half) {
+  grid-column: 1 / -1;
+}
+
+.actions {
+  position: sticky;
+  bottom: -14px;
+  padding: 5px 0;
+  background: light-dark(#fff, #1e1e34);
+}
+
+input,
+textarea,
+select,
+button {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid light-dark(#aaaac2, #676780);
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: inherit;
+  background: light-dark(#f9f9ff, #2a2a43);
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  cursor: pointer;
+}
+
+button[type='submit'] {
+  color: #fff;
+  background: #4338ca;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.include-context {
+  display: flex;
+  align-items: center;
+}
+
+summary {
+  cursor: pointer;
+}
+
+pre {
+  max-height: 150px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.status:empty {
+  display: none;
+}
+
+.screenshot-preview {
+  max-width: 100%;
+  max-height: 100px;
+  object-fit: contain;
+  display: block;
+  margin-top: 6px;
+}
+
+.pin.remote-pin {
+  position: fixed;
+}
+
+.detached {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
